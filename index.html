@@ -167,7 +167,7 @@ function bonusLinks(s){
 
 function render(){
   const S = STATE;
-  const route = S.steps.filter(s => s.kind !== '特典ゲット' && s.kind !== '追加特典');
+  const route = S.steps.filter(s => s.kind !== '特典ゲット' && s.kind !== '追加特典' && s.kind !== '配信');
   // 表示順20以上の特典ゲットは「11月追加特典」（ライブの感想・アウトプットで受け取る）
   const gets = S.steps.filter(s => s.kind === '特典ゲット' && s.order < 20);
   const extras = S.steps.filter(s => s.kind === '特典ゲット' && s.order >= 20);
@@ -236,7 +236,7 @@ function render(){
       <div class="bar"><i style="width:${required.length ? Math.round(doneReq / required.length * 100) : 0}%"></i></div>
       ${gets.length ? `<div class="small" style="margin-top:8px">特典ゲットワーク：${doneGet} / ${gets.length} 受け取り済み</div>` : ''}
     </div>
-    ${statsHtml}
+    ${S.steps.filter(s => s.kind === '配信').map(s => s.open && s.formUrl ? `<div class="next"><span class="pill">LIVE</span><div class="ttl">${esc(s.title)}</div>${s.desc ? `<div class="desc">${esc(s.desc)}</div>` : ''}<button class="btn" style="background:#fff;color:var(--navy)" data-open="${esc(s.formUrl)}">ライブを見る</button></div>` : `<div class="card"><div class="lbl soon">${esc(s.title)}</div><div class="small" style="color:var(--coral-tx)">${esc(s.soonText)}</div></div>`).join('')}${statsHtml}
     ${note ? `<a class="banner" href="#" data-open="${esc(note)}">${ICON.gift}<span style="flex:1"><b>オプチャのノート</b><br>お知らせや参加特典の案内はこちら</span>${ICON.chev}</a>` : ''}
     <div><h2>完走ルート</h2><div class="small">マストワークと感想で、完走特典が開きます</div></div>
     <div>${routeHtml}</div>
