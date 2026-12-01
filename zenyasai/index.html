@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>前夜祭ライブ 見逃しまとめ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#2B3A5C; --coral:#F0647A; --gray:#9AA0A6;
+  --coral-soft:#FDECEF; --cream:#FFF9F6; --line:#ECE6E3; --ink:#2B3A5C; --sub:#6B7385;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Noto Sans JP",sans-serif;color:var(--ink);background:var(--cream);line-height:1.8;font-size:16px}
+a{color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 48px}
+
+/* hero */
+.hero{background:linear-gradient(160deg,#fff 0%,var(--coral-soft) 100%);border-bottom:1px solid var(--line)}
+.hero .wrap{padding-top:28px;padding-bottom:22px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--coral);background:#fff;border:1px solid #F7C3CC;border-radius:999px;padding:2px 12px}
+.hero h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:28px;line-height:1.35;margin:12px 0 8px}
+.hero p{font-size:14px;color:var(--sub)}
+.ways{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.ways span{font-size:13px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 10px}
+
+/* live picker */
+.picker{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0 6px}
+.pick{appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s}
+.pick .d{font-size:12px;color:var(--sub);font-weight:700}
+.pick .t{font-size:13px;font-weight:700;line-height:1.45;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pick[aria-current="true"]{border-color:var(--coral);box-shadow:0 2px 0 var(--coral)}
+.pick.soon{opacity:.6}
+
+/* live head */
+.livehead{margin-top:22px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--navy);color:#fff}
+.tag.g{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.livehead h2{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:22px;line-height:1.45;margin:10px 0 4px}
+.guest{font-size:14px;color:var(--sub)}
+
+/* key message */
+.msg{margin:18px 0 6px;background:var(--coral);color:#fff;border-radius:var(--radius);padding:20px 20px 18px;position:relative}
+.msg .lab{font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.95}
+.msg p{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:20px;line-height:1.6;margin-top:6px}
+
+/* mode tabs */
+.modes{position:sticky;top:0;z-index:5;background:var(--cream);display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px 0 10px;margin-top:14px}
+.mode{appearance:none;font:inherit;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 4px;cursor:pointer;color:var(--navy);font-weight:700;font-size:14px;line-height:1.3}
+.mode small{display:block;font-size:11px;font-weight:500;color:var(--sub)}
+.mode[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.mode[aria-selected="true"] small{color:#D6DBE6}
+.panel[hidden]{display:none}
+
+/* slides */
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 2px 12px;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px 18px;display:flex;flex-direction:column;min-height:420px}
+.slide .no{font-size:12px;font-weight:700;color:var(--coral)}
+.slide h3{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:20px;line-height:1.5;margin:4px 0 10px}
+.slide p{font-size:15px}
+.slide ul{list-style:none;margin:12px 0 0;display:grid;gap:8px}
+.slide li{font-size:15px;background:#F6F7FA;border-radius:10px;padding:8px 12px 8px 30px;position:relative;line-height:1.6}
+.slide li::before{content:"";position:absolute;left:12px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--navy)}
+.slide .key{margin-top:14px;border:2px solid var(--coral);color:var(--coral);border-radius:12px;padding:10px 12px;font-weight:700;font-size:16px;line-height:1.55}
+.slide .key::before{content:"ここがポイント";display:block;font-size:11px;letter-spacing:.06em;margin-bottom:2px}
+.slide .go{margin-top:auto;padding-top:16px}
+.listen{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;text-decoration:none;color:var(--navy);border:1.5px solid var(--navy);border-radius:999px;padding:5px 12px}
+.listen svg{width:14px;height:14px}
+.deckbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{width:8px;height:8px;border-radius:50%;border:0;background:#D9D4D1;cursor:pointer;padding:0}
+.dots button[aria-current="true"]{background:var(--coral);width:20px;border-radius:6px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--navy);font-size:18px;font-weight:700}
+.arrows button:disabled{opacity:.35;cursor:default}
+.hint{font-size:12px;color:var(--sub);text-align:center;margin-top:8px}
+
+/* audio */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.bigbtn{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--navy);color:#fff;text-decoration:none;border-radius:14px;padding:14px;font-weight:700;font-size:16px}
+.bigbtn svg{width:22px;height:22px}
+.note{font-size:13px;color:var(--sub);margin-top:10px}
+.chap{list-style:none;margin-top:16px;border-top:1px solid var(--line)}
+.chap li a{display:flex;gap:12px;align-items:baseline;padding:12px 2px;border-bottom:1px solid var(--line);text-decoration:none}
+.chap .tm{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--coral);font-variant-numeric:tabular-nums;min-width:52px}
+.chap .ct{font-size:15px;font-weight:500}
+
+.player{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sublink{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--navy)}
+/* transcript */
+.tools{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tools .note{margin:0}
+.fs{display:flex;gap:4px}
+.fs button{appearance:none;font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:4px 10px;cursor:pointer;color:var(--navy)}
+.fs button[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.tx{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:6px 18px}
+.para{padding:14px 0;border-bottom:1px solid var(--line)}
+.para:last-child{border-bottom:0}
+.pm{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.pm a{font-size:12px;font-weight:700;color:var(--coral);text-decoration:none;font-variant-numeric:tabular-nums}
+.who{font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;background:var(--navy);color:#fff}
+.who.guest{background:#E9ECF2;color:var(--navy)}
+.para p{font-size:var(--txs,16px);line-height:1.9}
+.para.sec{background:var(--coral-soft);margin:6px -18px;padding:12px 18px;border-bottom:0}
+.para.sec .sech{font-weight:700;color:var(--coral);font-size:13px}
+
+/* soon */
+.soonbox{margin-top:22px;text-align:center;padding:36px 20px}
+.soonbox p{color:var(--sub);font-size:14px;margin-top:8px}
+
+/* cta */
+.cta{margin-top:34px;background:var(--navy);color:#fff;border-radius:var(--radius);padding:22px 20px;text-align:center}
+.cta .s{font-size:12px;letter-spacing:.06em;opacity:.85}
+.cta h4{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:19px;line-height:1.5;margin:6px 0}
+.cta p{font-size:14px;opacity:.95}
+.cta a{display:inline-block;margin-top:14px;background:var(--coral);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 26px}
+.foot{font-size:12px;color:var(--gray);text-align:center;margin-top:22px;line-height:1.7}
+@media (min-width:560px){.picker{grid-template-columns:repeat(4,1fr)}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">株のはじめ方3daysプログラム 開催記念</span>
+    <h1>前夜祭ライブ<br>見逃しまとめ</h1>
+    <p>3日間がはじまる前に、りせさんの想いを受け取っておきましょう。好きな受け取り方でどうぞ。</p>
+    <div class="ways"><span>3分で要約</span><span>音声で聞く</span><span>全文を読む</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="picker" id="picker" aria-label="ライブを選ぶ" style="display:none"></nav>
+  <section id="live"></section>
+  <p class="foot">文字起こしはライブの自動字幕をもとに、読みやすく整えています。<br>コメント紹介などは一部短くしています。</p>
+</main>
+
+<script>
+const LIVES = [{"id": "1130", "vid": "FnyDaQ1Qn_M", "date": "11/30（月）", "type": "前夜祭ライブ", "guest": "", "title": "「億」が自分ごとになる、素敵な勘違いのすすめ", "duration": "約51分", "message": "「億」は特別な人だけのものじゃない。いい環境と最初の小さな成功体験があれば、普通の会社員でも目指せる。この3日間を「私にもできるかも」という素敵な勘違いのきっかけに。", "slides": [{"t": 153, "h": "「億」と聞いて、自分ごとに思えますか？", "p": "冒頭のアンケートでは、ほとんどの人が「×（自分ごとに思えない）」。りせさんも投資を始める前は×でした。", "li": ["会社員なら「老後2000万円」を作るだけでもいっぱいいっぱい", "昔のりせさんも「億なんてとんでもない」と本気で思っていた", "でも、着実に投資を続ければ「到達できる金額」だと今は思っている"], "key": "今「遠い」と感じるのは、当たり前で普通のこと"}, {"t": 360, "h": "億が身近になった理由①　環境の力", "p": "投資を学んだ場で、まわりの人が「億」を当たり前に目指していた。それが一番大きかった。", "li": ["「三億円強盗」や「懸賞金1億ベリー」のように、普通は遠い金額", "まわりがそれを普通に話す環境にいると、自分の常識も変わっていく", "どんな環境で、何が当たり前かが大事"]}, {"t": 447, "h": "億が身近になった理由②　最初の成功体験", "p": "28歳で本気で勉強を始めたとき、最初の目標は「まず利益100万円」。当時のボーナスくらいの金額でした。", "li": ["真面目にやって、半年後くらいに達成できた", "「これを繰り返せばいい」と分かった", "2倍、また2倍…と重ねていけば1億も見えてくる"], "key": "自分の実感で「こうやればうまくいく」を掴めるかが分かれ目"}, {"t": 594, "h": "人の能力に、そこまで大きな差はない", "p": "ハナミラでたくさんの方と接してきて、人間的にすごい差があると思ったことは一度もない、とりせさん。", "li": ["まわりがそれを目指していると、自然と自分もそういう気持ちになる", "「こういう人でもできるんだ」と思えると「私も」と思える", "だからこそ、自分の周りの環境を大切に"]}, {"t": 842, "h": "人生は「素敵な勘違い」の連続", "p": "目標にできる人は、「私もできるかもしれない」という素敵な勘違いをした人。どんな成功者もそうです。", "li": ["「いやいや私なんて」と本気で思っていたら、その道では花開かない", "他人のお金を運用するのは特別なスキルが必要かもしれない", "でも、自分のお金を増やすのに特別な才能はいらない"], "key": "「億」はダイヤモンドのような、分かりやすい目標のひとつ"}, {"t": 1081, "h": "投資で取り戻した「人生への自信」", "p": "社会に出てから、将来の可能性がどんどん狭まっていく感覚があった、というりせさん。", "li": ["「このままでいいのかな」「5年後10年後は幸せかな」と悩んでいた", "投資で、遠かった目標を一つずつ達成していけた", "「今からでも人生は変えられる」という自信をくれたのが投資"], "key": "1億が正解なのではなく、「叶えられる」という可能性を手にしてほしい"}, {"t": 1333, "h": "自分が輝くと、まわりも変わっていく", "p": "自分の力で人生を作れると思えると、人はキラキラし始める。その姿は家族や友人にも伝わっていきます。", "li": ["5歳からの幼なじみが、キラキラしたりせさんを見てハナミラを受講", "今は「私も夫にとってそういう存在になりたい」と投資を頑張っている", "前向きに人生を楽しむ姿を見せることが、実は社会貢献になる"]}, {"t": 1550, "h": "元手が少なくても、目指せる", "p": "「介護とパートで毎月数万円しかないけど目指せる？」という質問への答え。", "li": ["元手が少ないと、時間はもちろんかかる", "それでも、複利の力はとても大きい", "最初は実感が弱くても、数年たつと全然変わる"], "key": "長い目で見ることが大切"}, {"t": 2120, "h": "3年後の未来を、青天井で描いてみよう", "p": "投資を始めてから「1年後・2年後にこうなりたいから、これくらい増やそう」と考えるのがセットになった、とりせさん。", "li": ["りせさんは40歳を区切りに、子どもを支える活動の応援もしていきたい", "途中から「1億はいい意味で通過点」と思えるようになった", "未来をワクワク語れる人たちと一緒にいることが大切"]}, {"t": 2439, "h": "最初は「手元のお金を2倍に」から", "p": "大きな話をしたけれど、スタートは小さくていい。", "li": ["手元の5万円を2倍に、10万円を2倍に", "頑張って100万円を2倍に", "自分のペースでステップを重ねていけば、大きな資産になっていく"], "key": "この3日間を、人生のターニングポイントに"}, {"t": 2583, "h": "3日間に参加するための大切なお知らせ", "p": "本番は12月1日・3日・5日の21時から、YouTubeでの限定配信です。", "li": ["毎回ワークを出さないと、次の回に参加できない", "アーカイブは残らない。リアタイ参加で当日の資料がもらえる", "特典はYouTubeのコメント欄に出るので、コメントが見られる設定か確認を"]}], "transcript": [[1, "", "はい、皆さん、こんばんは。松下りせです。「世界一分かりやすい株のはじめ方3daysプログラム」にご参加の皆様、この前夜祭にお越しくださいまして本当にありがとうございます。いよいよ明日からになりました。皆さん楽しみにしてくださっていますでしょうか。"], [15, "", "私はちょっと緊張している反面、とても楽しみにしています。このプログラムに参加してくださっている皆さんの熱量が日に日に上がっていくのを見て、それに応えなきゃという気持ちと、すごく嬉しい、私もワクワクするなという気持ちで、遠足前みたいなワクワク感で見ておりました。皆さんも同じようにドキドキワクワクしてくださっていたら嬉しいです。"], [51, "", "このライブ配信は、株のはじめ方プログラムの開催を記念して行っているものです。プログラムは12月1日、明日からスタート。初日が明日で、第2回の講義が12月3日、第3回が12月5日。1日おきの合計3日間でやらせていただく、超スペシャルなプログラムです。"], [84, "", "このプログラムは、投資のことが分からない、専門用語を聞いても何のことか分からなくて一歩踏み出せない、自分で投資を始めてみたけれど思うような成果が出ない――そんな方が、自分で銘柄の選び方を分かって、良い形で始められるように開催しています。"], [110, "", "実は私、このプログラムを本気で一回やめようと思っていたんです。でも、自分が母親になったこと、そして今の外部環境の変化を感じるところがあって、もっと楽しんで当たり前に投資をしてくれる人が増えるといいなという思いで、今年も開催させていただくことになりました。内容も一新していますので、楽しみにしていてください。"], [153, "", "何を話そうか、ここ数日ずっと考えていたんですけれども、今回は初心者の方も多いかなと思って、「億」という単語をあまり言わないように、実は意識していたんですよね。"], [185, "", "いきなりですけど質問です。「億を超える資産」と聞いて、自分ごとだと思えたら「〇」、そうじゃないなと思ったら「×」を、よかったらコメント欄で書いていただけたら嬉しいです。率直な意見をまず最初に聞けたら嬉しいなと思います。"], [223, "", "ありがとうございます。めっちゃ×いますね（笑）。素直で素晴らしいと思います。あ、〇の方も一人いた、ありがとうございます。「ハナミラに入るまでは×でした」というコメントも、ありがとうございます。"], [253, "", "私も投資をスタートするまでは×だったので、皆さんと同じ気持ちだなと思っていただけたら嬉しいです。この段階で〇と言ってくれている人がいたら、それはそれですごく素敵なことだと思うんですけど、やっぱり×の方が多いと思うんですよね。当たり前だと思います。"], [274, "", "普通に会社員として働いていたら、自分でお金を貯めよう・作ろうと思ったとき、「老後2000万円問題」の2000万円を作ろうとするだけでもいっぱいいっぱいじゃないですか。私も会社員で投資もしていなかった頃は、2000万円だけでもどうやって作ろうと思っていました。今でこそ「億」という単語を当たり前に使えるようになりましたけど、昔の私は「億だなんてとんでもない」と本気で思っていました。そういうことを掲げる方がいても、自分ごとじゃないから刺さらなかったんです。だから、今まだ遠いなと思う方の気持ちもすごくよく分かります。"], [336, "", "ただ私は、着実に投資をしていけば、もちろん行ったり来たりはありつつも、到達できる金額が「億」という数字だと思っています。私も初めはそんなの難しいと思っていたんだけど、ある2つの理由があってできるようになりました。"], [360, "", "1つ目は環境です。私が投資を学ばせてもらった場では「1億円」という話が出ていたんですけど、普通の会社員ならそんなお金を持っているはずがないですよね。別に実家が太いわけでもないし、日常生活で聞くこともない。"], [392, "", "昔「三億円強盗事件」ってあったじゃないですか。つまり、それくらいのことをしないと手に入らない金額のはずなんです。『ONE PIECE』でも懸賞金1億ベリーって超高い、みたいな感じだったじゃないですか（笑）。私もそう思っていたし、そう思う人の方が圧倒的に多いと思います。"], [427, "", "たまたま私は投資の勉強を始めて、「億」という単語が出てくる環境に行っていたんですよね。とはいえ、急に自分がそれを手に入れられると思ったわけではなくて、その中で着実に投資をスタートしていきました。"], [447, "", "ちゃんと勉強しようと思ったのが28歳くらいのとき。いろんな目標を立てている方がいましたけど、私はとりあえず「まず100万円の利益を出せるようにしよう」と思ったんです。"], [482, "", "私の会社はボーナスが年間トータルで大体100万円くらいでした。お給料よりボーナスに多く割り振られる会社だったので、ボーナスくらいの金額なら利益を出せるかもしれないと思えて、まずは100万円の利益を目指して頑張った。それがスタートでした。"], [512, "", "一度100万円の利益を出せるようになったら、「これを繰り返せばいいんだ」と思えたんです。100万円を2倍にしたら200万円、1000万円持っている人が2倍にしたら2000万円。こういうステップを踏めるんだと分かって、これを繰り返していけば1億円も達成できるかもしれない、達成したいと思えるようになりました。それが私にとって1億円が身近になったきっかけです。"], [559, "", "ただ、100万円を一回2倍にできたからといって、すぐ「1億だ」と思えたわけではありません。周りの方がそれを目指していたり、それが普通だという会話をしてくれていたりしたからこそ。本当に環境の力で、投資をしたらいずれそれを目指すといいんだろうなと思えたんです。"], [594, "", "言っても、みんな同じ人間じゃないですか。（イーロン・）マスクとかだったら、自分とは違う宇宙人かもしれないと思うので一緒とは思いづらいですけど（笑）、ハナミラの中でいろんな方と接していても、皆さん本当に素晴らしい方たちで、人間的にすごい差があると思ったことは正直ないんです。みんな違ってみんないい、人間だもの、みたいな感じで。"], [637, "", "人間の能力には実はそんなに大きな差がないので、周りの人がそれを目指していたら自然と自分もそういう気持ちになるし、「こういう人でもできるんだ」と思えたら「私もできるかもしれない」と思えるんですよね。"], [655, "", "だから、自分の周りの環境をすごく大切にするといいと思います。そして一度自分でちゃんと学んで成功体験を積むと、「億」も身近になってきます。振り返ると、私は結局環境でうまくいったんだなと思っていて、周りの方にとても感謝しています。"], [688, "", "どんな環境にいて、何が当たり前か。そして最初の成功体験で「こうやればうまくいくんだ」と実感を持って掴めるか。それが資産家になっていくかどうかの分かれ目なのかなと思っています。"], [715, "", "だから、今遠いと思っている人は、それが当たり前で普通のことだと思います。『ONE PIECE』で1億ベリーといったら、すごい悪役、すごく強いやつ、みたいな感じじゃないですか（今は漫画の中でも実力のインフレが起きて金額がどんどん上がっていますけど）。そういう常識で生きているとそう感じるかもしれない。でも、そうじゃない世界に入っていくと、自分にとってもそうじゃなくなっていく。それが当たり前になっていくんです。"], [771, "", "どうせ投資をやるなら「億」を目指そうぜ、という気持ちはあるんですけど、いろんな生き方があるので全然強制しているわけではなくて、自分のペースでやっていけばいいと思います。ただ、目指したいと思ったときに目指せるかでいうと、普通の会社員、普通の人でもできる。掴みたいと思ったら掴むことができる。それが株式投資の魅力だと思っています。"], [804, "", "この3daysプログラムでは、それぞれの形で自分の幸せをしっかり描いて、それを掴むためのお金を作っていただくことを大事にしつつ、「こんな普通の私でも億ができるようになるんだ」と思っていただけて、そのための方法まで分かっていただける――そこをちゃんと伝えていきたいと思っています。"], [842, "", "自分には想像できない世界だったとしても、「私にもできるかもしれない」と、いい意味で勘違いしていっていただけたら嬉しいです。"], [860, "", "これは私が尊敬している方も言っていたことなんですけど、人生って「素敵な勘違い」の連続で形作られていくという話があって。さっき環境の話をしましたが、環境で「億が当たり前」「起業したらこれくらいやるのが当たり前」だったとしても、自分が「私もできるかも」と思わないと、自分の目標にはならないんですよね。それを目標に設定してやっていく人は、「私もできるかもしれない」という素敵な勘違いをした人なんです。"], [909, "", "どんな成功者もそうですよね。野球やサッカーがすごくできる人でも、本気で「いやいや、私なんて」と自分に対して思っていたら、たぶんその道で大成していない。「私ならできる」という勘違いをどうにか自分にさせることができて、結果的に才能が花開いたんだと思うんです。"], [948, "", "投資を自分でやってみて思うのは、100億とか、それ以上に行くような人たちには特別な才能があるのかもしれないし、他人のお金を運用して成功する人たちにも特別なスキルがあると思います。でも、自分のお金をちゃんと増やしていくことなら、特別な才能は全然いらない。ちゃんと学んで、そのやり方をやっていけば、着実に上がっていけるものだと思っています。"], [991, "", "株のはじめ方3daysプログラムは、知識ゼロの方が投資をできるようになって、自分の力でお金を味方にして幸せな未来を作っていく――そのための知識やスキルを身につけていただく場所です。"], [1016, "", "その中で私としては、「億」はダイヤモンドみたいなものだと思っていて。投資で「100万円増やしたい」が分かりやすいように、「1億増やしたい」も分かりやすい目標なんですよね。続けていったら叶えられると本当に実感しているので、皆さんにもそのスキルと思いでやっていただきたい。"], [1057, "", "今はそんなふうに思えなくても、今日明日の自分ではできなくても、このまま勉強していたら3年後・5年後・10年後の自分ならできているかもしれない――ぜひそれを描きながらやっていただけたら嬉しいです。"], [1081, "", "このプログラムで何を持って帰ってほしいかというと、やっぱりこの「素敵な勘違いができるマインド」。「本当にできるかもしれない」という気持ちです。これは、私が投資を伝えている根っこの部分なんですけど、私は投資をきっかけに、自分の人生に素敵な勘違いを取り戻すことができたと思っているんです。"], [1118, "", "鶏と卵なんですけど、環境の力で、自分にはまだ遠いと思っていた目標を目標として置くことができて、スキルも身につけて、着実に達成していった。それで自分にどんどん自信がついてきたんですよね。「こうやればいいんだ」と、自分の人生に改めて思うことができた。"], [1146, "", "社会に出たとき、私は自分の人生に対する自信がどんどんなくなっていってしまって。学生のときは、社会に出るのってすごく素敵でキラキラしたものだと思っていたんです。でも実際に出てみたら、将来の可能性がどんどん狭まっていってしまうんじゃないかと感じて。傍から見たら素敵なキャリアと言っていただくこともあったし、それは頑張った過去の自分としては嬉しいんですけど、一方で「このままでいいのかな」「5年後10年後の自分は幸せなのかな」とすごく悩んでいました。就職くらいがピークで、年を重ねるほど人生が先細っていく感覚だったんです。"], [1215, "", "でも投資を身につけたことで、結果的に大きな資産を築くこともできたし、何より「今の自分からでも、これくらい人生を変えていく力があるんだ」という自信を改めて贈ってくれたのが投資なんですよね。だから私は投資が素敵なものだと思っていて、こんなに一生懸命、多くの方に伝えることを楽しめているんです。"], [1257, "", "お金をしっかり自分でコントロールして増やせるようになると、いろんな可能性が見つかっていく。それが身に染みているから、人に伝えられるのがすごく楽しい。このプログラムもそんな思いのもとでできています。1億行くことが正解だとは全然思っていないけれど、「自分とは遠いと思っていたことも叶えられる」という可能性を、皆さんに手に入れていただきたいと本当に思っています。すでに持っている方は、どんどん加速させていくことができると思います。"], [1317, "", "「自信を取り戻しました、嬉しい」――ありがとうございます。「素敵ですね」と言ってくださった方もありがとうございます。"], [1333, "", "もう一つ、このプログラムを通じて考えていただきたいことがあります。自分の人生に対する自信を取り戻したり、「お金はどうにでも作れるんだ」と思えるようになったりすると、何が起きるか。自分がキラキラし始めるんですよね。自分の人生を自分らしく楽しく生きている人は、周りにすごくいい影響を出せるようになるんです。"], [1375, "", "ハナミラの皆さんも本当に素敵だなと思っていますし、私も自覚はなかったんですけど、自分の力で人生をいろいろ作れるんだと身にしみて思えるようになってから、周りから「キラキラしてるね」と言っていただけるようになりました。それは今の自分の人生を好きになって、本当の意味で楽しめるようになったからだと思います。お金があることはもちろんいいインフラ、土台になってくれるんだけど、やっぱり「自分の力でどうにでも作れる」という自信を投資にもらったからなんですよね。"], [1434, "", "皆さんにもこのプログラムを通じて、お金は自分で作れるという自信を持っていただきたい。そのパワーは、旦那様やお子様、ご友人など、近しい人たちに伝わっていきます。ぜひ周りの方を幸せにできる方になってほしい、という思いでこのプログラムをやらせていただいています。"], [1468, "", "「今の自分にないものを手に入れたい」「自分の人生を楽しむ姿を子どもに見せてあげたい」――素敵です。ありがとうございます。"], [1478, "", "よく「自分の人生は、周りの人の平均点で作られていく」という話がありますよね。だから付き合う人を変えるという考え方もあれば、自分が上がって周りを引き上げるという考え方もある。私はどっちも大切だと思っています。環境に飛び込むと周りの人たちが変わるので、自分も新しいステージに行きやすくなる。そのとき、もともといた大切な人たちも、そんな自分を見ていい形で変わっていってくれるんです。自分が成長して、いい方向に変化していくことで、周りの方も明るく照らせる――そんな方になるきっかけにこのプログラムがなれたら、さらに嬉しいです。"], [1550, "", "「介護とパートで毎月数万円しかないけど目指せますか」というご質問。どんなステップで増えていくのかという話も、プログラムの中でお話しします。元手が少ない方が時間はかかります。これはもちろんかかります。ただ、それでも目指せます。投資って本当に複利の力がめちゃめちゃ大きいんですよね。元手が少ないと最初は増えた実感が弱いかもしれないけど、数年経つと全然変わるんです。ぜひ長期的な視点を持っていただけたら嬉しいです。"], [1596, "", "「素敵な勘違いをして、自分が変わって周りを引き上げる、素敵」――ありがとうございます。これは私が言い出したわけではなくて、ハナミラの社員が言ってくれたことなんです。その社員は実は5歳からの幼なじみで。もともと仲が良かったけど、社会人になってからはそんなに会わなくなっていて、たまたま私が投資を始めてから会ったときに、私がすごくキラキラしていたという理由でハナミラを受講してくれて、結果的にいろんな縁があって今同じ会社で働いてくれています。"], [1631, "", "その人が、「自分にとっての平均を引き上げてくれた人が、りせだった」と言ってくれて、すごく感動したんです。そして今度は自分がそういう存在になりたい、旦那さんにとってそういう存在になれたら嬉しいから投資を頑張っている、と言っていて。めちゃめちゃ素敵じゃないですか。"], [1682, "", "私の周りにはそういう考え方を持っている人がたくさんいるんですよね。社会をよくするって、大きなことも小さなこともいろいろあるかもしれないけど、一個人が意識せずにできるのは、自分が前向きに人生を楽しんで輝いている姿を周りに見せること。それは別にアピールしなくても、会えば分かるんですよね。「素敵な人生を生きているな、自分も頑張ろう」と思わせられる。それだけで実は社会貢献にめちゃくちゃなっていると思います。"], [1739, "", "投資でも婚活でもダイエットでも何でもいいんですけど、その人自身の人生や自信をもっとよくする事業の本当の価値は、一人ひとりがそれで輝けるようになったら、結果的に社会が良くなっていくという循環にあると思っています。投資にはそれ以外にも、いい会社にお金が巡って、その会社が成長して社会が良くなるという別の循環もあります。せっかく明日から3日間お時間を割いて受講してくださるなら、ぜひこの3日間を人生のきっかけにしていただけたら嬉しいです。"], [1806, "", "「12月20日から楽しみにしています」というコメント、ありがとうございます、嬉しいです。実は私、12月のクラスで、約1年以上ぶりに講師として復帰させていただくことになっていて、12月クラスの皆さんとご一緒できるのを楽しみにしています。産後は講師に復帰しないつもりだったんですけど、AIの話も入れたいし、カリキュラムも変えていこうというところもある中で、せっかくなのでお話しさせていただきたいと思って、期間限定で復帰します。"], [1865, "", "ハナミラの3か月講座の受講生さんたちも多く来てくださっているんですね。嬉しいです。今は経営者としてもやっているので、なかなか現場で教えられないんですけど、やっぱり講師業が好きなんですよね。12月の皆さんとご一緒できるのを楽しみにしています。"], [1941, "", "このプログラムも、産後どうなるか全然イメージがついていなかったし、夜に仕事をすると赤ちゃんにも負担をかけるだろうと分かっていたので、実はやるつもりがなくて、開催するかどうかすごく迷ったんです。でも今回、AIのことを考えると、伝えるならこの1〜2年が皆さんにとってもすごく大事なタイミングポイントになるだろうと、私も肌感覚として感じていて。周りの方に助けてもらいながら頑張ろうという形で開催することにしました。"], [1993, "", "最初は手元にあるお金からのスタートになると思うんですけど、投資ってめちゃめちゃ夢があることなんですよね。だって、何もしていないのに、数十万、100万円、元手が大きくなれば数千万、子育てしながらでも1億という単位が証券口座で増えていくって、純粋にすごくないですか。"], [2037, "", "私もいろんな人に「全然変わらないよね」と言われるんです。「キラキラはしてるけど全然変わらないよね」って。そうなんですよ。人格や生き方を大きく変えなくても、ちゃんと知識とスキルがあれば、稼いだり貯めたりするには大変だったお金を、スマホ一台で手に入れることができる。めっちゃ夢があるものだと思うんです。最初はスモールステップで、でもその先には大きな夢を描いて実現していってほしいと思っています。"], [2089, "", "「どうやったら講座に申し込みできますか」というご質問、ありがとうございます。プログラムの最終日に少しご案内させていただきますので、興味がある方はそちらをご覧ください。本編の後に、興味がある方だけ、という形になります。特典もすごくモリモリなので、楽しみにしていてください。"], [2120, "", "今回プログラムをやるにあたって、私もすごく考えたことがあって。皆さん、3年後の未来とかって考えたりしますか？私は投資をするようになってから、めちゃめちゃ考えるようになりました。「1年後、2年後にこうなっていたいから、これくらい投資で頑張って増やそう」というのが、今の私にとってセットなんですよね。"], [2163, "", "私にとっては子どもを産んだことが一つ大きなタイミングポイントになっていて、40歳で生き方を少し変えようと今思っています。社会奉仕側の生き方に変えようと。投資を伝える仕事をやめるということでは全然ないんですけど、自分のやりたいこと、叶えたいこと、子どものためにやりたいことをできる土台を、この数年でしっかり整えようと思っていて。"], [2210, "", "子どもが生まれてから、解決したい社会課題がめっちゃあると思うようになったんです。悲しい思いをしている子どもが日本にもたくさんいるというニュースがめちゃめちゃ刺さるようになって。でも自分は一人しかいないので、自分で何かを立ち上げるのと、40歳になったタイミングで、そこまでに作った資産で、そういった活動をしている方たちの支援をしたいと思っています。"], [2262, "", "とはいえ、私はそれだけができるほど立派な人間ではないので、自分の子どもや家族、自分自身も、欲望が出がらしになるくらい色々やろうと思っていて（笑）。そのタイミングポイントを、まず40歳に置こうと、このプログラムをやらせていただく中で自分の中で整理したんです。"], [2295, "", "投資を始めていなかったら、私はどちらかというと老後のための貯金をしながら「私の人生こんなものかな」と思い続けるだけの人生を送るはずだったと思います。でも投資を始めたことで、「これくらい増やせるから、こういうことができる」と考えられるようになった。投資は、ちゃんと学べば資産額を青天井に増やしていけるものなんです。"], [2357, "", "皆さんもどんな生き方でもいいので、ぜひ青天井で考えてみてください。いろんな方向に自分を連れていってくれる力が、本当に投資にはあります。そのためには適切なやり方を身につけること。そして、それを叶えていたり、そういう話をしていたり、自分にそれ以上の世界を見せてくれる環境や人――未来をワクワクして語れる人たちと一緒にいることがすごく大切だと思います。そこを大切にしながら、スキルを身につけて増やしていっていただけたら嬉しいです。"], [2408, "", "私も最初は1億を目標にしていたんですけど、途中から、自分の人生でやりたいことから考えると、それはいい意味で通過点なんだと思えるようになりました。せっかく一度の人生なら、楽しめることをたくさんやりたい。皆さんにもそんなふうに人生を広げていっていただけたら嬉しいです。"], [2439, "", "大きな話をしましたが、最初は手元の5万円を2倍にする、10万円を2倍にする、頑張って100万円を2倍にする――そこからのスタートでいいと思います。私も最初は「まず手元のお金でプラス100万円の利益を作るぞ」と決めて、真面目にやった結果、半年後くらいにできたんです。それで「こういうふうにやっていけばいいんだ」と思えた。皆さんも自分のステップでいいので、ぜひ重ねていってください。"], [2478, "", "この3daysプログラムでは、もちろん株のやり方をお伝えしますが、単純にそれだけではなくて、昔の私にとってそうだったように、この3日間が皆さんの人生のターニングポイントだったと思っていただけるような時間にしたいと思って、頑張ってお伝えしていきます。ぜひついてきてください。"], [2511, "", "「月10万円プラスからですね」というコメント、全然それでいいと思います。まずは自分が持っているお金からやっていくことが大切です。プログラムでもお伝えしますが、重ねていったら大きな資産になっていきますので、楽しみにしていてください。"], [2542, "", "思いを伝えようとしたら、思った以上に自分の話をしてしまいました（笑）。明日からは改めて、皆さんの人生のためになるように、世界一分かりやすく株のことをお伝えしていきますので楽しみにしていてください。"], [2583, "", "最後に参加に関する手続きです。皆さん「マストワーク0」は出されていますでしょうか。オープンチャットに参加して、マストワーク0のワークを出してくださった方に、Day1のリンクが届きます。先の話もすると、Day2に参加するためにはDay1でワークをお伝えします。Day3に参加するためにはDay2でワークを出していただきます。"], [2620, "", "そんなに大変なワークではないのでできると思うんですけど、私もこの時間を本気でお伝えするので、皆さんにもアウトプットをやっていただきたいんです。この3日間で人生の転換点になるかもしれない、という期待感の中で、「受け取ろうぞ」という気持ちでやっていただきたい。アウトプットして自分ごととして考えることがすごく大切だと思っていますし、そこに自分の時間をかけられるかどうかで大きな差がつくと思います。"], [2662, "", "ぜひちょちょいと書いていただけたら嬉しいです。「とはいえ参加できるんでしょ？」と思う人もいるんですけど、本当に退室させられて二度と入れなくなりますので、忘れないようにしてください。毎回ワークを出さないと次に参加できない形になっています。"], [2691, "", "私たちはできるだけリアルタイムで見ていただいて、その熱量でお伝えしたいと思っています。アーカイブも残さない形にしているので、リアタイ参加をすごく大切にしているんですけど、リアタイで参加すると当日の資料がもらえます。リアタイしていないと見られない渡し方をしていて、Day1・Day2の資料などをそのまま復習用としてお渡ししていて、すごく好評です。"], [2732, "", "12月1日・3日・5日、忙しいとは思うんですけど、ぜひ自分の未来のためにどうにか時間を作って、リアルタイムで参加していただけたら嬉しいです。自分で声を出すのではなく、こちらから発信してアウトプットしていただく形なので、通勤電車の帰りなどでも手軽に参加できます。同じ時間を共有していただくことをすごく大切にしているプログラムなので、ぜひリアタイで参加して、当日の資料もしっかり受け取ってください。"], [2781, "", "21時からです。Day1はどれくらい質問が出るかにもよるんですけど、1時間半から2時間くらいになるかなと思います。ご質問にはできるだけ丁寧にお答えするので、延びがちです。途中からでも全然いいので、どうにか間に合わせてみていただけたら嬉しいです。"], [2835, "", "今日はこんな形でいろいろお話しさせていただきました。いよいよ明日から本番ですね。私も今日はできるだけ早く寝てエネルギーを溜めて、本当に参加してよかったと思っていただける時間にしていきます。「億」でもそれ以外でも何でもいいんですけど、今の自分には叶えられないけど叶ったら最高に嬉しいこと――それが叶えられると思える、希望にあふれた時間、そしてそのための知識とスキルをちゃんとお伝えしていきますので、楽しみにしていてください。"], [2890, "", "明日21時から、YouTubeでの限定配信になります。オープンチャットにリンクが届きますので、ぜひ見てください。YouTubeでは私の話だけでなく、受講してくださる方のコメントがめちゃめちゃ参考になるんです。コメントを見られる機能がデフォルトでオンになっている人とそうでない人がいるので、自分がコメントを見られるか確かめてください。もし見られなかったら、設定していただくための案内を送っています。"], [2963, "", "ライブ自体は見られると思うんですが、特典がこのコメント欄からしかもらえない形になっているんです。特典はYouTubeのコメント欄でしか見られなくて、しかもリアルタイムでしか映らない。設定の仕方もアップしてくださっていると思うので、そちらをいじってみていただけると嬉しいです。私も受ける側だったら資料めっちゃ嬉しいと思うのでお配りするようにしているので、ぜひもらっていただきたいです。"], [3036, "", "それでは明日21時からお会いできたらと思います。一緒に頑張っていきましょう。"], [3081, "", "では、明日21時からお会いできるのを楽しみにしております。ありがとうございました。"]]}];
+const $ = (s, r=document) => r.querySelector(s);
+const fmt = s => { const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=String(s%60).padStart(2,'0'); return h? `${h}:${String(m).padStart(2,'0')}:${x}` : `${m}:${x}`; };
+const yt = (vid, t) => `https://youtu.be/${vid}${t?`?t=${t}`:''}`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const playIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+let fontSize = 16;
+try { fontSize = parseInt(localStorage.getItem('txs')) || 16; } catch(e) {}
+
+function renderPicker(cur){
+  $('#picker').innerHTML = LIVES.map(l => `
+    <button class="pick${l.soon?' soon':''}" data-id="${l.id}" aria-current="${l.id===cur}">
+      <div class="d">${esc(l.date)}・${esc(l.type)}</div>
+      <div class="t">${esc(l.title)}</div>
+    </button>`).join('');
+  $('#picker').querySelectorAll('.pick').forEach(b => b.onclick = () => { location.hash = 'live-' + b.dataset.id; });
+}
+
+function renderLive(l, mode){
+  const host = $('#live');
+  const head = `
+    <div class="livehead">
+      <div class="tags"><span class="tag">${esc(l.date)}</span><span class="tag g">${esc(l.type)}</span>${l.duration?`<span class="tag g">${esc(l.duration)}</span>`:''}</div>
+      <h2>${esc(l.title)}</h2>
+      ${l.guest?`<div class="guest">ゲスト：${esc(l.guest)}</div>`:''}
+    </div>`;
+  if (l.soon){
+    host.innerHTML = head + `<div class="card soonbox"><strong>まとめを準備中です</strong><p>できあがり次第、ここに追加します。<br>先にライブ動画で見ることもできます。</p><div style="margin-top:16px"><a class="bigbtn" target="_blank" rel="noopener" href="${yt(l.vid)}">${playIcon}ライブ動画を見る</a></div></div>`;
+    return;
+  }
+  const slides = l.slides.map((s,i) => `
+    <article class="slide" aria-label="${i+1}枚目">
+      <div class="no">${String(i+1).padStart(2,'0')} / ${String(l.slides.length).padStart(2,'0')}</div>
+      <h3>${esc(s.h)}</h3>
+      <p>${esc(s.p)}</p>
+      ${s.li?`<ul>${s.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+      ${s.key?`<div class="key">${esc(s.key)}</div>`:''}
+      <div class="go"><a class="listen" target="_blank" rel="noopener" href="${yt(l.vid,s.t)}">${playIcon}この話を聞く（${fmt(s.t)}〜）</a></div>
+    </article>`).join('');
+  const chapters = l.slides.map(s => `<li><a href="${yt(l.vid,s.t)}" data-t="${s.t}"><span class="tm">${fmt(s.t)}</span><span class="ct">${esc(s.h)}</span></a></li>`).join('');
+  const secStarts = new Map(l.slides.map(s => [s.t, s.h]));
+  const tx = l.transcript.map(([t, who, text]) => {
+    const isGuest = who && who !== 'りせ';
+    return `<div class="para">
+      <div class="pm"><a target="_blank" rel="noopener" href="${yt(l.vid,t)}">${fmt(t)}</a>${who?`<span class="who${isGuest?' guest':''}">${esc(who==='りせ'?'りせ':who+'さん')}</span>`:''}</div>
+      <p>${esc(text)}</p></div>`;
+  }).join('');
+
+  host.innerHTML = head + `
+    <div class="msg"><div class="lab">このライブでいちばん伝えたいこと</div><p>${esc(l.message)}</p></div>
+    <div class="modes" role="tablist">
+      <button class="mode" role="tab" data-m="sum" aria-selected="${mode==='sum'}">3分で要約<small>スライドで読む</small></button>
+      <button class="mode" role="tab" data-m="aud" aria-selected="${mode==='aud'}">音声で聞く<small>ながら聞きに</small></button>
+      <button class="mode" role="tab" data-m="txt" aria-selected="${mode==='txt'}">全文を読む<small>文字起こし</small></button>
+    </div>
+    <div class="panel" data-p="sum" ${mode!=='sum'?'hidden':''}>
+      <div class="deck" id="deck">${slides}</div>
+      <div class="deckbar"><div class="dots" id="dots">${l.slides.map((_,i)=>`<button aria-label="${i+1}枚目へ" aria-current="${i===0}"></button>`).join('')}</div>
+      <div class="arrows"><button id="prev" aria-label="前へ">‹</button><button id="next" aria-label="次へ">›</button></div></div>
+      <p class="hint">横にスワイプしてめくれます</p>
+    </div>
+    <div class="panel" data-p="aud" ${mode!=='aud'?'hidden':''}>
+      <div class="card">
+        <div class="player"><iframe id="yt" src="https://www.youtube-nocookie.com/embed/${l.vid}?playsinline=1&rel=0" title="${esc(l.title)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+        <p class="note">家事や移動中に、イヤホンでながら聞きするのがおすすめです。下の目次をタップすると、その場面から再生します。</p>
+        <a class="sublink" target="_blank" rel="noopener" href="${yt(l.vid)}">YouTubeアプリで開く</a>
+        <ul class="chap">${chapters}</ul>
+      </div>
+    </div>
+    <div class="panel" data-p="txt" ${mode!=='txt'?'hidden':''}>
+      <div class="tools"><p class="note">時刻をタップすると、その場面から聞けます。</p>
+        <div class="fs" role="group" aria-label="文字の大きさ"><button data-fs="15">小</button><button data-fs="16">中</button><button data-fs="18">大</button></div></div>
+      <div class="tx" id="tx" style="--txs:${fontSize}px">${tx}</div>
+    </div>`;
+
+  host.querySelectorAll('.mode').forEach(b => b.onclick = () => {
+    host.querySelectorAll('.mode').forEach(x => x.setAttribute('aria-selected', x===b));
+    host.querySelectorAll('.panel').forEach(p => p.hidden = p.dataset.p !== b.dataset.m);
+    const top = $('.modes').getBoundingClientRect().top + scrollY - 4;
+    if (scrollY > top) scrollTo({top, behavior:'smooth'});
+  });
+  host.querySelectorAll('.chap a').forEach(a => a.onclick = e => { e.preventDefault();
+    $('#yt').src = `https://www.youtube-nocookie.com/embed/${l.vid}?playsinline=1&rel=0&autoplay=1&start=${a.dataset.t}`;
+    $('#yt').scrollIntoView({behavior:'smooth', block:'center'}); });
+  host.querySelectorAll('.fs button').forEach(b => {
+    b.setAttribute('aria-pressed', +b.dataset.fs === fontSize);
+    b.onclick = () => { fontSize = +b.dataset.fs; $('#tx').style.setProperty('--txs', fontSize+'px');
+      host.querySelectorAll('.chap a').forEach(a => a.onclick = e => { e.preventDefault();
+    $('#yt').src = `https://www.youtube-nocookie.com/embed/${l.vid}?playsinline=1&rel=0&autoplay=1&start=${a.dataset.t}`;
+    $('#yt').scrollIntoView({behavior:'smooth', block:'center'}); });
+  host.querySelectorAll('.fs button').forEach(x => x.setAttribute('aria-pressed', x===b));
+      try { localStorage.setItem('txs', fontSize); } catch(e) {} };
+  });
+  const deck = $('#deck'), dots = [...$('#dots').children], n = l.slides.length;
+  const idx = () => Math.round(deck.scrollLeft / (deck.clientWidth + 12));
+  const go = i => deck.scrollTo({left: Math.max(0,Math.min(n-1,i)) * (deck.clientWidth + 12), behavior:'smooth'});
+  const sync = () => { const i = idx(); dots.forEach((d,k)=>d.setAttribute('aria-current', k===i)); $('#prev').disabled = i===0; $('#next').disabled = i===n-1; };
+  deck.addEventListener('scroll', () => requestAnimationFrame(sync), {passive:true});
+  dots.forEach((d,k) => d.onclick = () => go(k));
+  $('#prev').onclick = () => go(idx()-1); $('#next').onclick = () => go(idx()+1);
+  sync();
+}
+
+function route(){
+  const m = location.hash.match(/^#live-(\w+)$/);
+  const ready = LIVES.filter(l => !l.soon);
+  const l = (m && LIVES.find(x => x.id === m[1])) || ready[0] || LIVES[0];
+  renderPicker(l.id);
+  renderLive(l, 'sum');
+}
+addEventListener('hashchange', () => { route(); $('#picker').scrollIntoView({behavior:'smooth', block:'start'}); });
+route();
+</script>
+</body>
+</html>
