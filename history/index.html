@@ -36,6 +36,7 @@ h1{font-size:clamp(28px,6vw,44px);line-height:1.2;margin:0 0 10px;font-weight:90
 .thumb img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
 .thumb span{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:22px;color:#c94a60;padding:12px;text-align:center}
 .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.res{font-size:20px;font-weight:900;line-height:1.35;color:var(--pink)}
 .rec{font-size:14px;font-weight:700;line-height:1.5;background:var(--soft);border-radius:10px;padding:8px 12px}
 .who{font-size:13px;color:var(--pink);font-weight:700;line-height:1.4}
 .ttl{font-size:16px;font-weight:700;line-height:1.55;margin:0;flex:1}
@@ -71,23 +72,24 @@ h1{font-size:clamp(28px,6vw,44px);line-height:1.2;margin:0 0 10px;font-weight:90
 <footer class="foot">
   <a href="https://note.com/hanamira_note" target="_blank" rel="noopener">noteでほかの記事も読む</a>
   <p>カードを押すと、noteの記事が開きます。</p>
+  <p>※体験談は個人の感想・実績であり、成果や利益を保証するものではありません。投資にはリスクがあります。</p>
 </footer>
 
 <script>
 {
 const IMG='https://assets.st-note.com/production/uploads/images/';
-// [noteキー, 画像, 名前・お仕事, タイトル, こんな人へ]
+// [noteキー, 画像, 名前・お仕事, タイトル, こんな人へ, 成果]
 const D=[
-['ncc88b370f13f','341401817/5c5588ea1b7b9e51b12beff916fa977b','あゆみさん（フリーランス）','お金の不安や節約人生から卒業したい！将来に希望を見出せるようになった今、投資すべき人とは？','育児で働き方が変わり、収入に不安がある人へ'],
-['n236d32e618f7','338944034/b66038b9b7dc9b33a6e2eaf3aa533e48','あやかさん（助産師・保健師）','人生の転機で改めて向き合った投資。”自分”をそのまま出せる環境で起こった変化とは','情報が多すぎて、何を信じればいいか分からない人へ'],
-['n18fc814a799f','338113164/466eb90578dd1cd163a085788ac8a1fa','Hさん（IT会社員）','人生にかかせない推し活の時間に不安が…。実践で得られた価値を見る目と1.5倍になった”推し”企業','推し活も将来のお金も、どちらも大事にしたい人へ'],
-['n76e2324991a3','316280253/dd18ef10d6c7b0f64bb625233f1b78bc','mioさん（地方公務員）','”きちんと学べば怖くない”が分かった大きな味方。投資の利益で、夢を叶えた地方公務員が得た環境','副業ができない職場で働いている人へ'],
-['n2d1ff7ac4173','313968389/acfca57b85fcdb343a96c7f9b4a6051a','JUPIさん（パート主婦）','貯金は目減りしていることに気づいた！小額からで利益を出せた主婦が知った、投資の未来とは','貯金だけで大丈夫か、不安になってきた人へ'],
-['nb0577ef3d1e5','316265152/8442883dab677eb4a1f3311a0372b7ba','かずみさん（主婦）','株式投資でマインドも変わり、自己流から大躍進！3ヶ月で140万円の利益を出して夫婦仲も深まった理由','自己流の投資でうまくいかなかった人へ'],
-['n2dae20aa43cc','312290475/e5023a6ef22b86d7991293aa27cf05bd','みきさん（看護師）','もっと人生を飛躍させたい！投資で利益を出し、お金の余裕で、人生自由だと感じられるように','看護師として働きながら、人生をもっと広げたい人へ'],
-['n512f58dbe9d3','308210554/3ac61c715628937e149caa0cae072304','ゆりさん（40歳・エンジニア）','推し株で資産1.6倍！フルタイム勤務×育児中でも掴んだ投資の手応え','フルタイム勤務と育児で、時間がない人へ'],
-['nbfed4b7dfb30','316264761/2173035a36f0034353cfa74fcbf336ea','Naokoさん（テレビ番組ディレクター）','“アンチ投資”から推し活投資に！家族の未来のために踏み出した一歩','「株は良くないもの」と思ってきた人へ'],
-['n61faa5c0e60c','316264630/e5a258ef0427f0cd3ece3f4b3264136d','さきさん（50代・会社員）','目標額だった100万円を達成！子どもの夢を叶えられる自分になれた50代会社員さきさんが、投資を続けられた理由','50代から、子どものために資産をつくりたい人へ']
+['n3ea002f9ec26','309703238/64450c48b59a15c2b101d770431348b0','直子さん（愛知県・自営業）','1年でトータル200万円超を利確！「終活」から投資を始めた愛知の自営業・直子さんが手にした、守りから攻めへのマインド','「老後に備えて守る」だけを考えてきた人へ','1年で200万円超を利確'],
+['n8891c0b811c1','308300571/5eb05e255fc5f5f2629a978bbfbad38c','Yさん（34歳・事務職）','1年で資産が2倍に！「投資はやめておけ」と言われ続けた34歳事務職のYさんが、家族まで動かした学びの力','周りに「投資はやめておけ」と言われてきた人へ','1年で資産が2倍'],
+['nd3056a15e19a','307748978/e99de2773af8740538f7aa14335c9732','Yさん（専業主婦・元看護師）','「応援したい」と選んだ銘柄が2倍以上に！副業禁止の元看護師投資で手にした“人生を選ぶ自信”','副業禁止・時短勤務で、働く時間を増やせない人へ','選んだ銘柄が2倍以上'],
+['n512f58dbe9d3','308210554/3ac61c715628937e149caa0cae072304','ゆりさん（40歳・エンジニア）','推し株で資産1.6倍！フルタイム勤務×育児中でも掴んだ投資の手応え','フルタイム勤務と育児で、時間がない人へ','推し株で資産1.6倍'],
+['n18fc814a799f','338113164/466eb90578dd1cd163a085788ac8a1fa','Hさん（IT会社員）','人生にかかせない推し活の時間に不安が…。実践で得られた価値を見る目と1.5倍になった”推し”企業','推し活も将来のお金も、どちらも大事にしたい人へ','推し企業の株が1.5倍'],
+['n61faa5c0e60c','316264630/e5a258ef0427f0cd3ece3f4b3264136d','さきさん（50代・会社員）','目標額だった100万円を達成！子どもの夢を叶えられる自分になれた50代会社員さきさんが、投資を続けられた理由','50代から、子どものために資産をつくりたい人へ','目標の100万円を達成'],
+['n8ca674fddd5b','308230590/105e4e26c00a40d2a61791bc53fd39f0','亀井さん（53歳・フリーランス）','初めての25万円利確で自信が生まれた！53歳フリーランスの亀井さんが、「好き」を仕事にし続けるために選んだ投資という土台','「好き」を仕事にし続けたいフリーランスの人へ','初めての利確で25万円'],
+['n37dadad842ba','313264183/a06675d68b6c88d43cb5aba725d8b1d0','ななみさん（会社員）','3ヶ月で16万円の利益！私が安心して投資ができるようになった場所','ひとりで投資を始めるのが不安な人へ','3ヶ月で16万円の利益'],
+['ncc59356b8de9','308294987/a9ae84c07e2bbfb4863a5fc2f18172ea','Tommyさん（40代・会社員／デザイナー）','気になる株で＋10万円！40代デザイナーが気づいた、「なんとなく」投資からの卒業','「なんとなく」で投資をしてきた人へ','気になる株で＋10万円'],
+['n819aa4ef016b','311537387/facbd8f13fd20d8f0a8937b0825e0fb3','沙織さん（40代・占い鑑定士／講師）','受講後わずか1か月で8万円の利益！NISA未開設だった40代占い師の沙織さんが辿り着いた「わかるものに投資する」という答え','NISAもまだ始めていない人へ','受講後1か月で8万円の利益']
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const deck=document.getElementById('deck'),pos=document.getElementById('pos');
@@ -96,7 +98,7 @@ function renderDeck(){
   const list=D;
   deck.innerHTML=list.map(d=>`<a class="card" href="https://note.com/hanamira_note/n/${esc(d[0])}" target="_blank" rel="noopener">
     <div class="thumb"><img src="${IMG}${esc(d[1].split('/')[0])}/rectangle_large_type_2_${esc(d[1].split('/')[1])}.png?width=800" alt="" loading="lazy" onerror="this.remove()"></div>
-    <div class="body"><div class="rec">${esc(d[4])}</div><div class="who">${esc(d[2])}</div><p class="ttl">${esc(d[3])}</p><span class="go">記事を読む →</span></div></a>`).join('');
+    <div class="body"><div class="res">${esc(d[5])}</div><div class="rec">${esc(d[4])}</div><div class="who">${esc(d[2])}</div><p class="ttl">${esc(d[3])}</p><span class="go">記事を読む →</span></div></a>`).join('');
   deck.scrollTo({left:0});update();
 }
 function cards(){return [...deck.children]}
