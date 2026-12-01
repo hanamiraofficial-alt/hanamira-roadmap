@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ハナミラ 受講生の体験談まとめ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: やさしく、背中を押す。友だちの話を聞くような温度
+   IDEA: 受講生の「声」を1枚ずつめくる、カードの束
+   PICTURE: 横に流れる体験談カードの列そのもの
+   COLOUR and TYPE: 白地＋コーラルピンク＋濃紺、Zen Maru Gothic
+   LAYOUT: 小さな見出し→絞り込み→横スクロールのカード列→note一覧への導線 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1f2b);--ink:light-dark(#2B3A5C,#eef0f6);--sub:light-dark(#6b7486,#a9b0c2);--pink:#F0647A;--soft:light-dark(#fff1f3,#2a2433);--card:light-dark(#fff,#242a39);--line:light-dark(#f3d7dc,#3a3346)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+a{color:inherit}
+.hero{background:var(--soft);padding:clamp(28px,5vw,56px) max(5vw,16px) 22px;text-align:center}
+.brand{font-size:14px;color:var(--pink);font-weight:700;margin:0 0 6px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.2;margin:0 0 10px;font-weight:900;text-wrap:balance}
+.lead{margin:0 auto;max-width:34em;color:var(--sub);font-size:15px}
+.count{display:inline-block;margin-top:14px;background:var(--pink);color:#fff;border-radius:99px;padding:4px 16px;font-weight:700;font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:18px max(5vw,16px) 6px;scrollbar-width:none;justify-content:safe center}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 16px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip:focus-visible,.nav button:focus-visible,.card:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.wrap{position:relative;max-width:1240px;margin:0 auto}
+.deck{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px max(5vw,16px) 22px;scroll-padding-inline:max(5vw,16px);scrollbar-width:thin}
+.card{flex:0 0 min(82vw,330px);scroll-snap-align:start;background:var(--card);border:1.5px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;box-shadow:0 6px 20px rgba(240,100,122,.10);transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+.thumb{aspect-ratio:1.91/1;background:linear-gradient(135deg,#ffd9df,#fbe9d7);position:relative;overflow:hidden}
+.thumb img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
+.thumb span{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:22px;color:#c94a60;padding:12px;text-align:center}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.rec{font-size:14px;font-weight:700;line-height:1.5;background:var(--soft);border-radius:10px;padding:8px 12px}
+.who{font-size:13px;color:var(--pink);font-weight:700;line-height:1.4}
+.ttl{font-size:16px;font-weight:700;line-height:1.55;margin:0;flex:1}
+.go{align-self:flex-start;font-size:14px;font-weight:700;color:var(--pink);border-bottom:1.5px solid currentColor;padding-bottom:1px}
+.nav{display:flex;align-items:center;justify-content:center;gap:16px;padding:0 16px 8px}
+.nav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.pos{font-size:14px;color:var(--sub);min-width:5em;text-align:center}
+.hint{text-align:center;font-size:13px;color:var(--sub);margin:0 0 6px}
+.foot{text-align:center;padding:26px 16px 44px}
+.foot a{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;border-radius:99px;padding:12px 26px}
+.foot p{font-size:13px;color:var(--sub);margin:12px 0 0}
+</style>
+</head>
+<body>
+<header class="hero">
+  <p class="brand">ハナミラ 受講生インタビュー</p>
+  <h1>私たちの「はじめの一歩」</h1>
+  <p class="lead">会社員、ママ、看護師、フリーランス。いろんな立場の受講生が、投資をはじめてどう変わったのかを話してくれました。「こんな人へ」を目印に、自分に近い人から読んでみてください。</p>
+  <span class="count" id="count"></span>
+</header>
+
+
+<div class="wrap">
+  <div class="deck" id="deck" tabindex="0" aria-label="体験談カード（横にスクロール）"></div>
+  <div class="nav">
+    <button id="prev" aria-label="前の体験談">‹</button>
+    <span class="pos" id="pos"></span>
+    <button id="next" aria-label="次の体験談">›</button>
+  </div>
+  <p class="hint">横にスワイプすると、ほかの人の体験談が見られます</p>
+</div>
+
+<footer class="foot">
+  <a href="https://note.com/hanamira_note" target="_blank" rel="noopener">noteでほかの記事も読む</a>
+  <p>カードを押すと、noteの記事が開きます。</p>
+</footer>
+
+<script>
+{
+const IMG='https://assets.st-note.com/production/uploads/images/';
+// [noteキー, 画像, 名前・お仕事, タイトル, こんな人へ]
+const D=[
+['ncc88b370f13f','341401817/5c5588ea1b7b9e51b12beff916fa977b','あゆみさん（フリーランス）','お金の不安や節約人生から卒業したい！将来に希望を見出せるようになった今、投資すべき人とは？','育児で働き方が変わり、収入に不安がある人へ'],
+['n236d32e618f7','338944034/b66038b9b7dc9b33a6e2eaf3aa533e48','あやかさん（助産師・保健師）','人生の転機で改めて向き合った投資。”自分”をそのまま出せる環境で起こった変化とは','情報が多すぎて、何を信じればいいか分からない人へ'],
+['n18fc814a799f','338113164/466eb90578dd1cd163a085788ac8a1fa','Hさん（IT会社員）','人生にかかせない推し活の時間に不安が…。実践で得られた価値を見る目と1.5倍になった”推し”企業','推し活も将来のお金も、どちらも大事にしたい人へ'],
+['n76e2324991a3','316280253/dd18ef10d6c7b0f64bb625233f1b78bc','mioさん（地方公務員）','”きちんと学べば怖くない”が分かった大きな味方。投資の利益で、夢を叶えた地方公務員が得た環境','副業ができない職場で働いている人へ'],
+['n2d1ff7ac4173','313968389/acfca57b85fcdb343a96c7f9b4a6051a','JUPIさん（パート主婦）','貯金は目減りしていることに気づいた！小額からで利益を出せた主婦が知った、投資の未来とは','貯金だけで大丈夫か、不安になってきた人へ'],
+['nb0577ef3d1e5','316265152/8442883dab677eb4a1f3311a0372b7ba','かずみさん（主婦）','株式投資でマインドも変わり、自己流から大躍進！3ヶ月で140万円の利益を出して夫婦仲も深まった理由','自己流の投資でうまくいかなかった人へ'],
+['n2dae20aa43cc','312290475/e5023a6ef22b86d7991293aa27cf05bd','みきさん（看護師）','もっと人生を飛躍させたい！投資で利益を出し、お金の余裕で、人生自由だと感じられるように','看護師として働きながら、人生をもっと広げたい人へ'],
+['n512f58dbe9d3','308210554/3ac61c715628937e149caa0cae072304','ゆりさん（40歳・エンジニア）','推し株で資産1.6倍！フルタイム勤務×育児中でも掴んだ投資の手応え','フルタイム勤務と育児で、時間がない人へ'],
+['nbfed4b7dfb30','316264761/2173035a36f0034353cfa74fcbf336ea','Naokoさん（テレビ番組ディレクター）','“アンチ投資”から推し活投資に！家族の未来のために踏み出した一歩','「株は良くないもの」と思ってきた人へ'],
+['n61faa5c0e60c','316264630/e5a258ef0427f0cd3ece3f4b3264136d','さきさん（50代・会社員）','目標額だった100万円を達成！子どもの夢を叶えられる自分になれた50代会社員さきさんが、投資を続けられた理由','50代から、子どものために資産をつくりたい人へ']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const deck=document.getElementById('deck'),pos=document.getElementById('pos');
+document.getElementById('count').textContent='厳選'+D.length+'人の体験談';
+function renderDeck(){
+  const list=D;
+  deck.innerHTML=list.map(d=>`<a class="card" href="https://note.com/hanamira_note/n/${esc(d[0])}" target="_blank" rel="noopener">
+    <div class="thumb"><img src="${IMG}${esc(d[1].split('/')[0])}/rectangle_large_type_2_${esc(d[1].split('/')[1])}.png?width=800" alt="" loading="lazy" onerror="this.remove()"></div>
+    <div class="body"><div class="rec">${esc(d[4])}</div><div class="who">${esc(d[2])}</div><p class="ttl">${esc(d[3])}</p><span class="go">記事を読む →</span></div></a>`).join('');
+  deck.scrollTo({left:0});update();
+}
+function cards(){return [...deck.children]}
+function cur(){const c=cards();if(!c.length)return 0;const x=deck.scrollLeft;let i=0,b=1e9;c.forEach((el,j)=>{const d=Math.abs((el.offsetLeft-c[0].offsetLeft)-x);if(d<b){b=d;i=j}});return i}
+function update(){const n=cards().length;pos.textContent=n?(cur()+1)+' / '+n:'0 / 0'}
+function go(dir){const c=cards();if(!c.length)return;const i=Math.max(0,Math.min(c.length-1,cur()+dir));deck.scrollTo({left:c[i].offsetLeft-c[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.getElementById('next').addEventListener('click',()=>go(1));
+deck.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+let t;deck.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(update,80)});
+renderDeck();
+}
+</script>
+</body>
+</html>
